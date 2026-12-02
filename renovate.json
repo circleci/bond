@@ -1,12 +1,9 @@
 {
-  "extends": [
-    "local>circleci/renovate-config",
-    "local>circleci/renovate-config:automerge"
-  ],
-  "timezone": "Europe/London",
-  "schedule": "on sunday",
+  "extends": ["config:recommended"],
   "separateMajorMinor": false,
   "labels": ["renovate"],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
   "groupName": "uncategorized",
   "packageRules": [
     {
@@ -16,6 +13,10 @@
     {
       "matchDatasources": ["docker"],
       "groupName": "docker"
+    },
+    {
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true
     }
   ]
 }
